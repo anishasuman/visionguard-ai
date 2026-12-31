@@ -1,0 +1,38 @@
+{
+  "model": "demo-background-detector",
+  "image": {
+    "width": 800,
+    "height": 520
+  },
+  "detections": [
+    {
+      "label": "object",
+      "confidence": 0.95,
+      "x_min": 590,
+      "y_min": 290,
+      "x_max": 720,
+      "y_max": 420
+    },
+    {
+      "label": "object",
+      "confidence": 0.8745,
+      "x_min": 90,
+      "y_min": 255,
+      "x_max": 340,
+      "y_max": 420
+    },
+    {
+      "label": "object",
+      "confidence": 0.8567,
+      "x_min": 455,
+      "y_min": 150,
+      "x_max": 515,
+      "y_max": 420
+    }
+  ],
+  "counts": {
+    "object": 3
+  },
+  "total": 3,
+  "inference_ms": 160.8
+}
