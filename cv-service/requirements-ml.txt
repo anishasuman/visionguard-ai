@@ -1,0 +1,7 @@
+# Heavy ML dependencies for real YOLO / ResNet training and inference.
+# Install only when you want MODEL_TYPE=yolo or the training scripts.
+-r requirements.txt
+ultralytics>=8.3.0
+torch>=2.5.0
+torchvision>=0.20.0
+opencv-python-headless>=4.10.0

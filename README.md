@@ -23,3 +23,14 @@ uvicorn app.main:app --reload --port 8000
 ```
 
 Next: training scripts, NestJS backend and Kafka events.
+
+## Day 2 — Training + Backend
+
+Today I added:
+
+- Dataset cleaning and YOLO/ResNet training scripts
+- NestJS backend that forwards images to the CV service
+- Kafka `detection.completed` events
+- Docker Compose for the full backend stack
+
+Next: React frontend and final documentation.
