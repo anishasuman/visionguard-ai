@@ -1,0 +1,4 @@
+# Only for the Vercel serverless function in api/analyze.py.
+# The full CV service has its own cv-service/requirements.txt.
+Pillow==11.0.0
+numpy==2.2.1

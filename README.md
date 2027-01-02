@@ -19,7 +19,9 @@ boxes, and a `detection.completed` event is published to Apache Kafka.
 It runs in **demo mode** with no GPU and no model download, and switches to
 **real YOLO inference** with one environment variable.
 
-A sample JSON response is in `sample-output/sample-output.json`.
+![Sample output](sample-output/ui-preview.png)
+
+Sample input, annotated output and JSON response are in `sample-output/`.
 In demo mode every label is `object`; in YOLO mode you get real class
 labels such as `person` and `car`.
 
@@ -90,6 +92,25 @@ Then open:
 - Frontend: http://localhost:5173
 - Backend health: http://localhost:3000/health
 - CV service health: http://localhost:8000/health
+
+## Deploy on Vercel
+
+I added `vercel.json`, `api/analyze.py`, and a root `requirements.txt`
+so the project can also deploy on Vercel:
+
+1. Import this GitHub repo in Vercel (Add New → Project).
+2. Keep the root directory as the repo root — `vercel.json` already
+   tells Vercel to build the React frontend from `frontend/`.
+3. Deploy. The site opens at your `*.vercel.app` link, and image
+   analysis works through the Python serverless function.
+
+One honest note: Vercel is serverless, so it cannot keep NestJS,
+Kafka, and the CV service running all the time. The Vercel version
+runs the React frontend plus my Python inference engine (demo
+detector) as one serverless function. The full microservices
+architecture — NestJS + Kafka + YOLO mode — runs with Docker, as
+shown above. I kept both because deployment limits are also part of
+real engineering. — Anisha
 
 ## Run it — manually (3 terminals)
 

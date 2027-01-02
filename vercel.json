@@ -1,0 +1,23 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "buildCommand": "cd frontend && npm run build",
+    "framework": "vite",
+    "functions": {
+        "api/analyze.py": {
+            "maxDuration": 30,
+            "memory": 1024
+        }
+    },
+    "installCommand": "cd frontend && npm install",
+    "outputDirectory": "frontend/dist",
+    "rewrites": [
+        {
+            "destination": "/api/analyze",
+            "source": "/detections/analyze"
+        },
+        {
+            "destination": "/api/analyze",
+            "source": "/health"
+        }
+    ]
+}

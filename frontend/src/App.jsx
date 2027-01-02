@@ -9,7 +9,11 @@
 
 import { useMemo, useState } from 'react';
 
-const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
+// Locally the NestJS backend runs on port 3000. On Vercel the API is
+// on the same domain (a serverless function), so the base URL is empty.
+const API_URL =
+  import.meta.env.VITE_API_URL ??
+  (import.meta.env.DEV ? 'http://localhost:3000' : '');
 
 export default function App() {
   const [file, setFile] = useState(null);
